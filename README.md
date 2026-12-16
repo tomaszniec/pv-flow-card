@@ -2,6 +2,8 @@
 
 Karta Home Assistant z animowanym przepływem energii: PV, bateria, dom i sieć.
 
+![Podgląd karty PV Flow Card](docs/preview.png)
+
 - łuk słońca (`sun.sun`), pierścień SOC, szybkość animacji zależna od mocy
 - kafelki z dzienną energią (kWh)
 - edytor wizualny, jeden plik bez zależności
