@@ -1,30 +1,30 @@
 # PV Flow Card
 
-Karta Home Assistant z animowanym przepływem energii: PV, bateria, dom i sieć.
+An animated energy flow card for Home Assistant: solar, battery, home and grid.
 
-![Podgląd karty PV Flow Card](docs/preview.png)
+![PV Flow Card preview](docs/preview.png)
 
-- łuk słońca (`sun.sun`), pierścień SOC, szybkość animacji zależna od mocy
-- kafelki z dzienną energią (kWh)
-- edytor wizualny, jeden plik bez zależności
+- sun arc (`sun.sun`), battery fill level, animation speed follows power
+- daily energy tiles (kWh)
+- visual editor, a single file with no dependencies
 
-## Instalacja
+## Installation
 
-### Marketplace (HA 2026.11 lub nowszy)
+### Marketplace (HA 2026.11 or newer)
 
-1. Ustawienia → Marketplace → ⋮ → Add from link.
-2. Wklej `https://github.com/tomaszniec/pv-flow-card` (przy pierwszym razie HA poprosi o połączenie z GitHubem).
-3. Zainstaluj i odśwież przeglądarkę (Ctrl+Shift+R).
+1. Settings → Marketplace → ⋮ → Add from link.
+2. Paste `https://github.com/tomaszniec/pv-flow-card` (the first time, HA asks you to connect GitHub).
+3. Install and hard-refresh the browser (Ctrl+Shift+R).
 
-### Starsze HA (HACS)
+### Older HA (HACS)
 
-HACS → ⋮ → Custom repositories → wklej adres, typ **Dashboard**.
+HACS → ⋮ → Custom repositories → paste the URL, type **Dashboard**.
 
-### Ręcznie
+### Manual
 
-Skopiuj `dist/pv-flow-card.js` do `/config/www/` i dodaj zasób `/local/pv-flow-card.js` (moduł JavaScript).
+Copy `dist/pv-flow-card.js` to `/config/www/` and add `/local/pv-flow-card.js` as a JavaScript module resource.
 
-## Konfiguracja
+## Configuration
 
 ```yaml
 type: custom:pv-flow-card
@@ -35,25 +35,25 @@ grid_power: sensor.grid_power
 home_power: sensor.house_consumption
 ```
 
-| Klucz | Domyślnie | Opis |
+| Key | Default | Description |
 |---|---|---|
-| `pv_power` | wymagane | moc PV (W lub kW) |
-| `battery_power` | | dodatnia = ładowanie |
-| `battery_soc` | | naładowanie (%) |
-| `grid_power` | | dodatnia = pobór |
-| `home_power` | wyliczane | zużycie domu |
-| `inverter_temp` | | temperatura falownika |
-| `today_pv`, `today_import`, `today_export`, `today_load` | | energia dzienna (kWh) |
-| `title` | Przepływ energii | tytuł karty |
-| `sun` | `sun.sun` | encja słońca |
-| `max_power` | 8000 | moc dla najszybszej animacji (W) |
-| `threshold` | 10 | poniżej tej mocy brak przepływu (W) |
-| `invert_battery`, `invert_grid` | false | odwrócenie znaku |
+| `pv_power` | required | solar power (W or kW) |
+| `battery_power` | | positive = charging |
+| `battery_soc` | | state of charge (%) |
+| `grid_power` | | positive = import |
+| `home_power` | calculated | home consumption |
+| `inverter_temp` | | inverter temperature |
+| `today_pv`, `today_import`, `today_export`, `today_load` | | daily energy (kWh) |
+| `title` | Energy flow | card title |
+| `sun` | `sun.sun` | sun entity |
+| `max_power` | 8000 | power for the fastest animation (W) |
+| `threshold` | 10 | no flow below this power (W) |
+| `invert_battery`, `invert_grid` | false | flip the sign |
 
-## Wydawanie nowej wersji
+## Releasing
 
-Dopisz zmiany w `CHANGELOG.md`, potem `git tag v0.1.1 && git push origin v0.1.1`. GitHub Actions utworzy wydanie.
+Add your changes to `CHANGELOG.md`, then `git tag v0.2.1 && git push origin v0.2.1`. GitHub Actions creates the release.
 
-## Licencja
+## License and credits
 
-MIT. Wygląd inspirowany [k-flow-card](https://github.com/thekhan1122/k-flow-card).
+MIT. The house and grid images and the visual inspiration come from [k-flow-card](https://github.com/thekhan1122/k-flow-card) by thekhan1122 (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

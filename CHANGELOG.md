@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- New graphics: house and grid images, drawn solar panels, battery and inverter, glowing flows.
+- Card, editor and documentation are now in English.
+
 ## 0.1.0
 
-- Pierwsza wersja: przepływ PV, bateria, dom, sieć; łuk słońca; pierścień SOC; kafelki dzienne; edytor wizualny.
+- First version.
